@@ -2691,22 +2691,6 @@ proxies:
 
     '
 proxy-groups:
-- name: 自动切换-JP
-  type: url-test
-  url: https://1.1.1.1/cdn-cgi/trace
-  expected-status: 200
-  interval: 180
-  tolerance: 80
-  lazy: false
-  proxies:
-  - JP-01-pubvpn-41-c8fa
-  - JP-02-pubvpn-58-2a77
-  - JP-03-pubvpn-102-468c
-  - JP-04-pubvpn-44-b908
-  - JP-05-pubvpn-82-b195
-  - JP-06-pubvpn-74-f900
-  - JP-07-vpn156555613-298d
-  - JP-08-vpn147580804-5a36
 - name: 自动切换-KR
   type: url-test
   url: https://1.1.1.1/cdn-cgi/trace
@@ -2723,22 +2707,14 @@ proxy-groups:
   - KR-06-vpn884521498-0e69
   - KR-07-vpn789825960-b22b
   - KR-08-vpn441293240-a075
-- name: 自动切换
-  type: fallback
+- name: 自动切换-JP
+  type: url-test
   url: https://1.1.1.1/cdn-cgi/trace
   expected-status: 200
   interval: 180
+  tolerance: 80
   lazy: false
   proxies:
-  - 自动切换-JP
-  - 自动切换-KR
-  - REJECT
-- name: 节点选择
-  type: select
-  proxies:
-  - 自动切换
-  - 自动切换-JP
-  - 自动切换-KR
   - JP-01-pubvpn-41-c8fa
   - JP-02-pubvpn-58-2a77
   - JP-03-pubvpn-102-468c
@@ -2747,6 +2723,22 @@ proxy-groups:
   - JP-06-pubvpn-74-f900
   - JP-07-vpn156555613-298d
   - JP-08-vpn147580804-5a36
+- name: 自动切换
+  type: fallback
+  url: https://1.1.1.1/cdn-cgi/trace
+  expected-status: 200
+  interval: 180
+  lazy: false
+  proxies:
+  - 自动切换-KR
+  - 自动切换-JP
+  - REJECT
+- name: 节点选择
+  type: select
+  proxies:
+  - 自动切换
+  - 自动切换-KR
+  - 自动切换-JP
   - KR-01-vpn493435183-518c
   - KR-02-vpn315315201-3428
   - KR-03-vpn305114740-d695
@@ -2755,5 +2747,13 @@ proxy-groups:
   - KR-06-vpn884521498-0e69
   - KR-07-vpn789825960-b22b
   - KR-08-vpn441293240-a075
+  - JP-01-pubvpn-41-c8fa
+  - JP-02-pubvpn-58-2a77
+  - JP-03-pubvpn-102-468c
+  - JP-04-pubvpn-44-b908
+  - JP-05-pubvpn-82-b195
+  - JP-06-pubvpn-74-f900
+  - JP-07-vpn156555613-298d
+  - JP-08-vpn147580804-5a36
 rules:
 - MATCH,节点选择
